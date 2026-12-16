@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KATHAI NX-1 // STORY-TO-SCREEN ENGINE — Precision Filmmaker Pitch & Cinema Portal</title>
+
+    <!-- Google Fonts: Inter (Precision Display), JetBrains Mono (Engineering & Screenplay Telemetry) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        voidBlack: '#050608',
+                        charcoalPanel: '#0E1117',
+                        charcoalElevated: '#151923',
+                        hairline: '#1E2430',
+                        electricCyan: '#00A8FF',
+                        cinemaAmber: '#F59E0B',
+                        verifiedEmerald: '#10B981',
+                        filmmakerIndigo: '#38BDF8',
+                        mutedSteel: '#8B949E',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #050608;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Micro-Grid Blueprint Backdrop */
+        .engineering-grid {
+            background-size: 48px 48px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+        }
+
+        /* Glassmorphic Obsidian Panels */
+        .obsidian-glass {
+            background: rgba(14, 17, 23, 0.84);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid #1E2430;
+        }
+
+        /* Scrollytelling Narrative Callout Transitions */
+        .narrative-stage {
+            position: absolute;
+            transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+            pointer-events: none;
+        }
+
+        .narrative-stage.active-stage {
+            pointer-events: auto;
+        }
+
+        /* Custom Range Sliders */
+        input[type="range"].precision-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #1E2430;
+            height: 4px;
+            border-radius: 999px;
+        }
+
+        input[type="range"].precision-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #00A8FF;
+            cursor: pointer;
+            border: 2px solid #050608;
+            box-shadow: 0 0 12px rgba(0, 168, 255, 0.7);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050608;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1E2430;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00A8FF;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-electricCyan selection:text-voidBlack">
+
+    <!-- ===================================================================== -->
+    <!-- FIXED TOP PRECISION NAVIGATION BAR                                    -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-voidBlack/85 backdrop-blur-xl border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+
+            <!-- Brand Identifier -->
+            <a href="#hero-scrollytelling" class="flex items-center gap-3 group">
+                <div class="flex items-center gap-2">
+                    <span class="font-extrabold tracking-tight text-sm sm:text-base text-white">KATHAI // STUDIO</span>
+                    <span
+                        class="px-2 py-0.5 rounded bg-electricCyan/15 border border-electricCyan/40 font-mono text-[10px] font-bold text-electricCyan">
+                        NX-1
+                    </span>
+                </div>
+            </a>
+
+            <!-- Center Precision Navigation -->
+            <nav class="hidden lg:flex items-center gap-7 text-xs font-medium text-mutedSteel">
+                <a href="#hero-scrollytelling" class="hover:text-white transition-colors">Story Anatomy</a>
+                <a href="#role-profiles" class="hover:text-white transition-colors">Producer Desk</a>
+                <a href="#updates-ratings" class="hover:text-white transition-colors">Movie Updates & Ratings</a>
+            </nav>
+
+            <!-- Right Telemetry Pill & Primary CTA -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <div
+                    class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-charcoalPanel border border-hairline font-mono text-[11px]">
+                    <span class="w-2 h-2 rounded-full bg-verifiedEmerald animate-pulse"></span>
+                    <span class="text-mutedSteel">FRAME</span>
+                    <span id="navFrameCounter" class="text-white font-bold">000</span>
+                    <span class="text-mutedSteel">/ 240</span>
+                </div>
+
+                <button onclick="togglePassesDrawer()"
+                    class="px-3 py-2 rounded-lg bg-charcoalPanel hover:bg-charcoalElevated border border-hairline font-mono text-xs text-white flex items-center gap-1.5 transition-all">
+                    <span class="hidden sm:inline">SLATES</span>
+                    <span id="slateBadgeCount"
+                        class="px-1.5 py-0.2 rounded bg-verifiedEmerald text-voidBlack font-bold text-[10px]">0</span>
+                </button>
+
+                <button onclick="openBookingModal(0)"
+                    class="px-4 py-2 rounded-lg bg-electricCyan hover:bg-sky-400 text-voidBlack font-bold text-xs tracking-wide transition-all shadow-[0_0_20px_rgba(0,168,255,0.35)]">
+                    Book Producer Slot
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: 420VH SCROLL-DRIVEN EXPLODED CINEMA CAMERA / PROJECTOR RIG -->
+    <!-- ===================================================================== -->
+    <section id="hero-scrollytelling" class="relative h-[420vh] bg-voidBlack engineering-grid">
+
+        <!-- Sticky 100vh Viewport Stage -->
+        <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-16 pb-6">
+
+            <!-- Ambient Radial Optical Glow Behind Hardware -->
+            <div id="ambientRigGlow"
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[680px] rounded-full bg-electricCyan/10 blur-[140px] pointer-events-none transition-all duration-300">
+            </div>
+
+            <!-- Interactive HTML5 Canvas Rendering the 3D-Style Exploded Cinema Camera & 35mm Projector Assembly -->
+            <canvas id="explodedRigCanvas" class="absolute inset-0 w-full h-full z-10 pointer-events-none"></canvas>
+
+            <!-- =============================================================== -->
+            <!-- SYNCHRONIZED NARRATIVE OVERLAYS (5 SCROLL STAGES)               -->
+            <!-- =============================================================== -->
+            <div
+                class="relative z-20 max-w-7xl mx-auto w-full h-full px-4 sm:px-8 flex flex-col justify-between pointer-events-none">
+
+                <!-- STAGE 01: ASSEMBLED PITCH (Hero Centered View: 0% - 18%) -->
+                <div id="stage-0"
+                    class="narrative-stage active-stage inset-x-0 top-10 sm:top-14 text-center flex flex-col items-center px-4">
+                    <div
+                        class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-charcoalPanel/90 border border-electricCyan/35 font-mono text-[10px] sm:text-[11px] text-electricCyan tracking-widest uppercase mb-3">
+                        <span>● FOR EVERY YOUNG FILMMAKER WITH AN UNWRITTEN DREAM</span>
+                    </div>
+
+                    <h1
+                        class="font-black text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.06] max-w-4xl">
+                        “Every Masterpiece Was Once Just a <span class="text-electricCyan">Voice in a Quiet
+                            Room.</span>”
+                    </h1>
+
+                    <!-- Interactive Live Filmmaker Inspiration Quote Ticker -->
+                    <div class="mt-3 max-w-2xl mx-auto flex flex-col items-center">
+                        <p id="heroQuoteText"
+                            class="text-sm sm:text-lg font-medium text-zinc-200 italic leading-relaxed transition-opacity duration-300">
+                            “Don’t let your greatest story die inside a notebook. Step up to the producer’s table, speak
+                            your vision out loud, and watch cinema happen.”
+                        </p>
+                        <div
+                            class="flex items-center gap-3 mt-1.5 font-mono text-[10px] sm:text-[11px] text-cinemaAmber">
+                            <span id="heroQuoteAuthor">— DIRECTOR'S MANIFESTO // TAKE ONE</span>
+                            <button onclick="cycleHeroQuote()"
+                                class="px-2 py-0.5 rounded bg-white/5 hover:bg-electricCyan/20 border border-hairline text-electricCyan transition-colors">
+                                NEXT QUOTE ↻
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Primary Hero Call-To-Action Buttons -->
+                    <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="openBookingModal(0)"
+                            class="px-6 py-3 rounded-xl bg-electricCyan hover:bg-sky-400 text-voidBlack font-bold text-xs sm:text-sm tracking-wide transition-all shadow-[0_0_24px_rgba(0,168,255,0.4)]">
+                            Narrate Your Story to a Producer →
+                        </button>
+                        <button onclick="openPostPitchModal()"
+                            class="px-5 py-3 rounded-xl bg-charcoalPanel/90 hover:bg-charcoalElevated text-white border border-hairline font-semibold text-xs sm:text-sm transition-all">
+                            + Publish Your Logline
+                        </button>
+                    </div>
+
+                    <!-- Telemetry Metrics Strip -->
+                    <div
+                        class="mt-5 grid grid-cols-3 gap-5 sm:gap-10 bg-charcoalPanel/85 backdrop-blur-md border border-hairline rounded-2xl px-6 py-3">
+                        <div>
+                            <div class="font-mono font-bold text-base sm:text-xl text-white">15<span
+                                    class="text-xs text-electricCyan ml-1">MIN</span></div>
+                            <div class="font-mono text-[9px] text-mutedSteel uppercase tracking-wider">YOUR STAGE TO
+                                NARRATE</div>
+                        </div>
+                        <div class="border-x border-hairline px-4 sm:px-8">
+                            <div class="font-mono font-bold text-base sm:text-xl text-white">100<span
+                                    class="text-xs text-verifiedEmerald ml-1">%</span></div>
+                            <div class="font-mono text-[9px] text-mutedSteel uppercase tracking-wider">NDA STORY
+                                PROTECTION</div>
+                        </div>
+                        <div>
+                            <div class="font-mono font-bold text-base sm:text-xl text-white">0<span
+                                    class="text-xs text-cinemaAmber ml-1">BOTS</span></div>
+                            <div class="font-mono text-[9px] text-mutedSteel uppercase tracking-wider">GENUINE MOVIE
+                                RATINGS</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 02: SCRIPT CORE & CHASSIS (Left Callout: 20% - 40%) -->
+                <div id="stage-1"
+                    class="narrative-stage opacity-0 translate-y-6 left-4 sm:left-10 top-1/2 -translate-y-1/2 max-w-md obsidian-glass rounded-2xl p-6 sm:p-7">
+                    <div class="font-mono text-[11px] font-bold text-electricCyan tracking-widest uppercase mb-2">
+                        01 // THE COURAGE TO BEGIN
+                    </div>
+                    <h2 class="font-extrabold text-2xl sm:text-3xl text-white tracking-tight leading-tight mb-3">
+                        “You don’t need a studio budget to start—only an unforgettable story.”
+                    </h2>
+                    <p class="text-xs sm:text-sm text-mutedSteel leading-relaxed mb-5">
+                        Every legendary director started with zero credits and a burning need to tell a story. Distill
+                        your vision into two powerful sentences and step past the fear of rejection.
+                    </p>
+                    <ul class="space-y-2.5 text-xs font-mono text-zinc-200 border-t border-hairline pt-4">
+                        <li class="flex items-center gap-2"><span class="text-electricCyan">▪</span> <strong>Your Voice
+                                Matters:</strong> No industry contacts needed to book a slot.</li>
+                        <li class="flex items-center gap-2"><span class="text-electricCyan">▪</span> <strong>SHA-256
+                                Timestamp Seal:</strong> Your original idea stays 100% yours.</li>
+                        <li class="flex items-center gap-2"><span class="text-electricCyan">▪</span> <strong>Passion
+                                Over Pedigree:</strong> Producers listen for raw conviction.</li>
+                    </ul>
+                </div>
+
+                <!-- STAGE 03: PRODUCER TELEMETRY & DIGITAL SENSOR (Right Callout: 42% - 62%) -->
+                <div id="stage-2"
+                    class="narrative-stage opacity-0 translate-y-6 right-4 sm:right-10 top-1/2 -translate-y-1/2 max-w-md obsidian-glass rounded-2xl p-6 sm:p-7">
+                    <div class="font-mono text-[11px] font-bold text-verifiedEmerald tracking-widest uppercase mb-2">
+                        02 // STEP INTO THE PRODUCER’S ROOM
+                    </div>
+                    <h2 class="font-extrabold text-2xl sm:text-3xl text-white tracking-tight leading-tight mb-3">
+                        “A great story narrated with heart turns a stranger into your producer.”
+                    </h2>
+                    <p class="text-xs sm:text-sm text-mutedSteel leading-relaxed mb-4">
+                        Stop waiting years for someone to read a PDF in a cold inbox. Lock a private 1-on-1 appointment
+                        and let the producer feel the emotion, pacing, and soul of your film live.
+                    </p>
+                    <!-- Mini Telemetry HUD Table -->
+                    <div class="rounded-xl bg-voidBlack/90 border border-hairline p-3.5 font-mono text-xs space-y-2">
+                        <div class="flex justify-between">
+                            <span class="text-mutedSteel">MANDATE MATCH ENGINE</span>
+                            <span class="text-verifiedEmerald font-bold">ACTIVE (98.4%)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-mutedSteel">MUTUAL NDA HANDSHAKE</span>
+                            <span class="text-electricCyan">256-BIT SEALED</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-mutedSteel">NARRATION ROOM</span>
+                            <span class="text-cinemaAmber">1-ON-1 DIRECT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 04: GREENLIGHT OPTICS & 35MM FILM GATE (Left Callout: 64% - 82%) -->
+                <div id="stage-3"
+                    class="narrative-stage opacity-0 translate-y-6 left-4 sm:left-10 top-1/2 -translate-y-1/2 max-w-md obsidian-glass rounded-2xl p-6 sm:p-7">
+                    <div class="font-mono text-[11px] font-bold text-cinemaAmber tracking-widest uppercase mb-2">
+                        03 // STAY INSPIRED BY REAL CINEMA
+                    </div>
+                    <h2 class="font-extrabold text-2xl sm:text-3xl text-white tracking-tight leading-tight mb-3">
+                        “Study the craft. Track every release. Honor genuine audience voices.”
+                    </h2>
+                    <p class="text-xs sm:text-sm text-mutedSteel leading-relaxed mb-5">
+                        Great filmmakers are lifelong students of cinema. Follow upcoming theatrical and OTT releases
+                        alongside honest, trivia-verified ratings free from fake bot noise.
+                    </p>
+                    <div class="grid grid-cols-3 gap-3 border-t border-hairline pt-4 font-mono">
+                        <div>
+                            <div class="text-base sm:text-lg font-bold text-white">24 FPS</div>
+                            <div class="text-[9px] text-mutedSteel uppercase">LIVE RELEASE PULSE</div>
+                        </div>
+                        <div>
+                            <div class="text-base sm:text-lg font-bold text-cinemaAmber">0.00%</div>
+                            <div class="text-[9px] text-mutedSteel uppercase">BOT REVIEW NOISE</div>
+                        </div>
+                        <div>
+                            <div class="text-base sm:text-lg font-bold text-verifiedEmerald">3-AXIS</div>
+                            <div class="text-[9px] text-mutedSteel uppercase">CRAFT SCORING</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAGE 05: FULL SCREENING COMMAND (Centered Finale: 84% - 100%) -->
+                <div id="stage-4"
+                    class="narrative-stage opacity-0 translate-y-6 inset-x-0 top-1/2 -translate-y-1/2 text-center flex flex-col items-center px-4">
+                    <div
+                        class="obsidian-glass rounded-3xl p-7 sm:p-10 max-w-2xl border border-electricCyan/35 shadow-[0_0_50px_rgba(0,168,255,0.18)]">
+                        <div class="font-mono text-[11px] text-electricCyan tracking-widest uppercase mb-2">
+                            ● YOUR FIRST FEATURE STARTS TODAY
+                        </div>
+                        <h2 class="font-black text-3xl sm:text-5xl text-white tracking-tight mb-3">
+                            “Action is the bridge between a dream and the silver screen.”
+                        </h2>
+                        <p class="text-xs sm:text-sm text-mutedSteel max-w-lg mx-auto mb-6">
+                            Your story is ready. Choose a producer below, lock your narration slate, and take the first
+                            real step toward seeing your name in the opening credits.
+                        </p>
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <button onclick="openBookingModal(0)"
+                                class="px-6 py-3 rounded-xl bg-electricCyan hover:bg-sky-400 text-voidBlack font-bold text-xs sm:text-sm transition-all shadow-[0_0_20px_rgba(0,168,255,0.4)]">
+                                Book Producer Narration
+                            </button>
+                            <a href="#role-profiles"
+                                class="px-6 py-3 rounded-xl bg-charcoalElevated hover:bg-white/10 text-white border border-hairline font-semibold text-xs sm:text-sm transition-all">
+                                Explore Producers
+                            </a>
+                            <button onclick="openPostPitchModal()"
+                                class="px-5 py-3 rounded-xl text-xs font-mono text-electricCyan hover:underline">
+                                + Submit Story Pitch →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =============================================================== -->
+                <!-- BOTTOM INTERACTIVE TIMELINE SCRUBBER BAR (Matches Reference)    -->
+                <!-- =============================================================== -->
+                <div class="mt-auto pt-4 pointer-events-auto">
+                    <div class="max-w-3xl mx-auto obsidian-glass rounded-2xl px-4 py-3 border border-hairline">
+                        <!-- Progress Track -->
+                        <div class="relative h-1.5 bg-voidBlack rounded-full overflow-hidden mb-3 cursor-pointer"
+                            onclick="scrubToClick(event, this)">
+                            <div id="scrubberProgressFill"
+                                class="h-full bg-gradient-to-r from-electricCyan via-verifiedEmerald to-cinemaAmber rounded-full transition-all duration-75"
+                                style="width: 0%;"></div>
+                        </div>
+
+                        <!-- 5 Clickable Stage Markers -->
+                        <div class="grid grid-cols-5 gap-1 text-center font-mono text-[9px] sm:text-[10px]">
+                            <button onclick="jumpToScrollStage(0)" id="tab-stage-0"
+                                class="scrubber-tab text-electricCyan font-bold transition-colors truncate">
+                                01 ASSEMBLED
+                            </button>
+                            <button onclick="jumpToScrollStage(0.28)" id="tab-stage-1"
+                                class="scrubber-tab text-mutedSteel hover:text-white transition-colors truncate">
+                                02 SCRIPT CORE
+                            </button>
+                            <button onclick="jumpToScrollStage(0.50)" id="tab-stage-2"
+                                class="scrubber-tab text-mutedSteel hover:text-white transition-colors truncate">
+                                03 TELEMETRY
+                            </button>
+                            <button onclick="jumpToScrollStage(0.72)" id="tab-stage-3"
+                                class="scrubber-tab text-mutedSteel hover:text-white transition-colors truncate">
+                                04 OPTICS
+                            </button>
+                            <button onclick="jumpToScrollStage(0.95)" id="tab-stage-4"
+                                class="scrubber-tab text-mutedSteel hover:text-white transition-colors truncate">
+                                05 SCREENING
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: 5-CARD MODULAR SUBSYSTEM ARCHITECTURE (Reference Style)    -->
+    <!-- ===================================================================== -->
+    <section id="subsystem-architecture" class="py-20 border-t border-hairline bg-voidBlack relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="font-mono text-[11px] font-bold text-electricCyan tracking-widest uppercase mb-2">
+                    PLATFORM ARCHITECTURE
+                </div>
+                <h2 class="font-black text-3xl sm:text-5xl text-white tracking-tight">
+                    Engineered Storytelling & Cinema Systems
+                </h2>
+                <p class="text-sm text-mutedSteel mt-3">
+                    Click any subsystem module below to inspect how Kathai NX-1 protects young creators, connects
+                    producers, and verifies movie ratings.
+                </p>
+            </div>
+
+            <!-- 5 Interactive Subsystem Cards -->
+            <div id="subsystemCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Live Subsystem Telemetry Inspection Panel -->
+            <div
+                class="obsidian-glass rounded-2xl p-6 sm:p-8 border border-hairline grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3">
+                    <div id="subsysCodeTag" class="font-mono text-xs font-bold text-electricCyan uppercase">
+                        SUBSYSTEM 01 // YOUNG FILMMAKER PITCH ENGINE
+                    </div>
+                    <h3 id="subsysTitle" class="font-extrabold text-2xl sm:text-3xl text-white">
+                        Structured Logline & Lookbook Packaging
+                    </h3>
+                    <p id="subsysDesc" class="text-sm text-mutedSteel leading-relaxed">
+                        Young writers and debut directors format their core dramatic question, character stakes, and
+                        visual references into an encrypted pitch slate ready for live 15-minute producer narration.
+                    </p>
+                    <div id="subsysMetricsRow" class="grid grid-cols-3 gap-4 pt-3 border-t border-hairline font-mono">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Live Terminal Telemetry Readout Box -->
+                <div
+                    class="lg:col-span-5 rounded-xl bg-voidBlack border border-hairline p-5 font-mono text-xs space-y-2.5">
+                    <div class="flex items-center justify-between border-b border-hairline pb-2 text-mutedSteel">
+                        <span id="subsysKernelTitle">NX1_PITCH_KERNEL_V2.4</span>
+                        <span class="flex gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500/70"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500/70"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70"></span>
+                        </span>
+                    </div>
+                    <div id="subsysTerminalLines" class="space-y-1.5 text-[11px] leading-relaxed">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: INTERACTIVE PITCH MATCH & TELEMETRY SIMULATOR              -->
+    <!-- ===================================================================== -->
+    <section id="pitch-simulator" class="py-20 border-t border-hairline bg-charcoalPanel/30 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <div class="font-mono text-[11px] font-bold text-verifiedEmerald tracking-widest uppercase mb-2">
+                    GREENLIGHT TELEMETRY LAB
+                </div>
+                <h2 class="font-black text-3xl sm:text-5xl text-white tracking-tight">
+                    Real-Time Producer Match Simulator
+                </h2>
+                <p class="text-sm text-mutedSteel mt-2">
+                    Configure your script’s budget scale, narration duration, and genre to calculate live producer
+                    availability and greenlight readiness.
+                </p>
+            </div>
+
+            <div
+                class="obsidian-glass rounded-3xl p-6 sm:p-8 border border-hairline grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+                <!-- Left Controls -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <div class="flex justify-between font-mono text-xs mb-2">
+                            <span class="text-mutedSteel">ESTIMATED PRODUCTION BUDGET</span>
+                            <span id="simBudgetDisplay" class="text-white font-bold">₹2.5 Cr (Mid-Indie)</span>
+                        </div>
+                        <input type="range" id="simBudgetSlider" min="1" max="5" step="1" value="2"
+                            oninput="updatePitchSimulator()" class="w-full precision-slider">
+                        <div class="flex justify-between font-mono text-[10px] text-mutedSteel mt-1">
+                            <span>₹50L Micro</span>
+                            <span>₹2.5Cr Indie</span>
+                            <span>₹15Cr+ Studio</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between font-mono text-xs mb-2">
+                            <span class="text-mutedSteel">NARRATION SESSION LENGTH</span>
+                            <span id="simDurationDisplay" class="text-electricCyan font-bold">15 MIN (ELEVATOR)</span>
+                        </div>
+                        <input type="range" id="simDurationSlider" min="10" max="45" step="5" value="15"
+                            oninput="updatePitchSimulator()" class="w-full precision-slider">
+                        <div class="flex justify-between font-mono text-[10px] text-mutedSteel mt-1">
+                            <span>10 MIN</span>
+                            <span>25 MIN</span>
+                            <span>45 MIN FULL</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="block font-mono text-xs text-mutedSteel mb-2.5">PRIMARY STORY GENRE PROFILE</span>
+                        <div id="simGenreButtons" class="grid grid-cols-2 gap-2.5 font-mono text-xs">
+                            <button type="button" onclick="setSimGenre('Thriller', this)"
+                                class="sim-genre-btn py-2.5 px-3 rounded-xl bg-electricCyan text-voidBlack font-bold transition-all">Thriller
+                                / Noir</button>
+                            <button type="button" onclick="setSimGenre('Sci-Fi', this)"
+                                class="sim-genre-btn py-2.5 px-3 rounded-xl bg-voidBlack text-mutedSteel border border-hairline hover:text-white transition-all">Sci-Fi
+                                Concept</button>
+                            <button type="button" onclick="setSimGenre('Drama', this)"
+                                class="sim-genre-btn py-2.5 px-3 rounded-xl bg-voidBlack text-mutedSteel border border-hairline hover:text-white transition-all">Rooted
+                                Drama</button>
+                            <button type="button" onclick="setSimGenre('Comedy', this)"
+                                class="sim-genre-btn py-2.5 px-3 rounded-xl bg-voidBlack text-mutedSteel border border-hairline hover:text-white transition-all">High-Concept
+                                Comedy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Live Waveform & Match Telemetry -->
+                <div class="lg:col-span-7 rounded-2xl bg-voidBlack border border-hairline p-5 space-y-5">
+                    <div class="flex items-center justify-between font-mono text-[11px]">
+                        <span class="text-electricCyan">● LIVE STORY-TO-PRODUCER RESONANCE</span>
+                        <span id="simWaveformStatus" class="text-verifiedEmerald">OPTIMAL PITCH CADENCE</span>
+                    </div>
+
+                    <!-- Live Animated Acoustic/Story Pacing Canvas -->
+                    <canvas id="pitchWaveformCanvas"
+                        class="w-full h-36 rounded-xl bg-charcoalPanel/50 border border-hairline"></canvas>
+
+                    <div class="grid grid-cols-3 gap-4 pt-2 border-t border-hairline font-mono">
+                        <div>
+                            <span class="text-[10px] text-mutedSteel block">MATCHING PRODUCERS</span>
+                            <span id="simMatchCount" class="text-lg sm:text-xl font-bold text-white">14 ACTIVE</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-mutedSteel block">GREENLIGHT PROBABILITY</span>
+                            <span id="simGreenlightScore"
+                                class="text-lg sm:text-xl font-bold text-verifiedEmerald">94.2% (HIGH)</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-mutedSteel block">NEXT OPEN SLOT</span>
+                            <span id="simNextSlot" class="text-lg sm:text-xl font-bold text-cinemaAmber">TODAY
+                                5PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: SIDE-BY-SIDE ROLE PROFILES (PRODUCERS VS. FILMMAKERS)      -->
+    <!-- ===================================================================== -->
+    <section id="role-profiles" class="py-20 border-t border-hairline bg-voidBlack relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+            <!-- PART A: VERIFIED PRODUCERS (EMERALD IDENTITY) -->
+            <div>
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-verifiedEmerald/10 border border-verifiedEmerald/30 font-mono text-[11px] font-bold text-verifiedEmerald mb-2">
+                            ● VERIFIED PRODUCERS // EMERALD DESK
+                        </div>
+                        <h2 class="font-black text-3xl sm:text-4xl text-white">Book a Direct Story Narration</h2>
+                        <p class="text-sm text-mutedSteel mt-1">Select a producer aligned with your story’s genre and
+                            budget to reserve an NDA-sealed 15-minute slot.</p>
+                    </div>
+
+                    <div id="producerFilterGroup" class="flex flex-wrap gap-2 font-mono text-xs">
+                        <button data-filter="All"
+                            class="p-filter-btn px-3.5 py-2 rounded-lg bg-verifiedEmerald text-voidBlack font-bold">ALL</button>
+                        <button data-filter="Thriller"
+                            class="p-filter-btn px-3.5 py-2 rounded-lg bg-charcoalPanel text-mutedSteel border border-hairline hover:text-white">THRILLER</button>
+                        <button data-filter="Sci-Fi"
+                            class="p-filter-btn px-3.5 py-2 rounded-lg bg-charcoalPanel text-mutedSteel border border-hairline hover:text-white">SCI-FI</button>
+                        <button data-filter="Drama"
+                            class="p-filter-btn px-3.5 py-2 rounded-lg bg-charcoalPanel text-mutedSteel border border-hairline hover:text-white">DRAMA</button>
+                        <button data-filter="Action"
+                            class="p-filter-btn px-3.5 py-2 rounded-lg bg-charcoalPanel text-mutedSteel border border-hairline hover:text-white">ACTION</button>
+                    </div>
+                </div>
+
+                <div id="verifiedProducersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+
+            <!-- PART B: YOUNG FILMMAKER PITCH SLATES (ELECTRIC CYAN IDENTITY) -->
+            <div class="pt-10 border-t border-hairline">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electricCyan/10 border border-electricCyan/30 font-mono text-[11px] font-bold text-electricCyan mb-2">
+                            ● YOUNG FILMMAKERS // CYAN SLATES
+                        </div>
+                        <h2 class="font-black text-3xl sm:text-4xl text-white">Emerging Storytellers & Loglines</h2>
+                        <p class="text-sm text-mutedSteel mt-1">Original screenplays and visual decks ready for producer
+                            narration.</p>
+                    </div>
+
+                    <button onclick="openPostPitchModal()"
+                        class="px-5 py-3 rounded-xl bg-electricCyan hover:bg-sky-400 text-voidBlack font-bold text-xs uppercase tracking-wider shadow-[0_0_20px_rgba(0,168,255,0.3)] transition-all">
+                        + Submit My Story Pitch
+                    </button>
+                </div>
+
+                <div id="youngFilmmakersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: UPCOMING MOVIE UPDATES & TRIVIA-VERIFIED GENUINE RATINGS   -->
+    <!-- ===================================================================== -->
+    <section id="updates-ratings" class="py-20 border-t border-hairline bg-charcoalPanel/30 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cinemaAmber/10 border border-cinemaAmber/30 font-mono text-[11px] font-bold text-cinemaAmber mb-2">
+                        ● LIVE RELEASE PULSE & ANTI-BOT RATINGS
+                    </div>
+                    <h2 class="font-black text-3xl sm:text-4xl text-white">Upcoming Releases & Genuine Ratings</h2>
+                    <p class="text-sm text-mutedSteel mt-1 max-w-2xl">
+                        Track real-time theatrical and OTT production milestones, and answer a 1-question spoiler-free
+                        scene verification check to unlock craft ratings.
+                    </p>
+                </div>
+
+                <div class="flex gap-2 font-mono text-xs">
+                    <button onclick="filterMoviesList('ALL')" id="movAllBtn"
+                        class="px-3.5 py-2 rounded-lg bg-cinemaAmber text-voidBlack font-bold">ALL RELEASES</button>
+                    <button onclick="filterMoviesList('THEATRICAL')" id="movTheatricalBtn"
+                        class="px-3.5 py-2 rounded-lg bg-charcoalPanel text-mutedSteel border border-hairline hover:text-white">THEATRICAL</button>
+                    <button onclick="filterMoviesList('OTT')" id="movOttBtn"
+                        class="px-3.5 py-2 rounded-lg bg-charcoalPanel text-mutedSteel border border-hairline hover:text-white">OTT</button>
+                </div>
+            </div>
+
+            <div id="moviesUpdatesGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-hairline bg-voidBlack py-12 relative z-20">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="font-extrabold text-sm text-white">KATHAI // STUDIO NX-1</span>
+                <span class="text-hairline">|</span>
+                <span class="font-mono text-xs text-mutedSteel">STORY-TO-SCREEN ENGINE</span>
+            </div>
+            <p class="font-mono text-xs text-mutedSteel text-center sm:text-right">
+                ALL STORY PITCHES PROTECTED BY SHA-256 LOGLINE HASH & MUTUAL NDA.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: BOOK PRODUCER NARRATION SLOT                                 -->
+    <!-- ===================================================================== -->
+    <div id="bookingModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-voidBlack/85 backdrop-blur-md overflow-y-auto">
+        <div class="w-full max-w-xl obsidian-glass rounded-3xl border border-hairline shadow-2xl overflow-hidden my-8">
+            <div class="bg-charcoalElevated px-6 py-4 border-b border-hairline flex items-center justify-between">
+                <div>
+                    <span class="font-mono text-[10px] text-verifiedEmerald uppercase tracking-widest block">APPOINTMENT
+                        SLATE // MUTUAL NDA</span>
+                    <h3 id="modalProdTitle" class="font-bold text-lg text-white">Book 15-Min Narration</h3>
+                </div>
+                <button onclick="closeBookingModal()"
+                    class="w-8 h-8 rounded-lg bg-white/5 hover:bg-rose-600 text-white flex items-center justify-center">✕</button>
+            </div>
+
+            <form id="bookSlotForm" onsubmit="submitSlotBooking(event)" class="p-6 sm:p-8 space-y-4">
+                <input type="hidden" id="modalProdId" value="0">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-mono text-xs text-mutedSteel mb-1.5">FILMMAKER NAME *</label>
+                        <input type="text" id="inFilmmakerName" required placeholder="e.g., Vetrivel Murugan"
+                            class="w-full rounded-xl bg-voidBlack border border-hairline px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-electricCyan">
+                    </div>
+                    <div>
+                        <label class="block font-mono text-xs text-mutedSteel mb-1.5">WORKING SCRIPT TITLE *</label>
+                        <input type="text" id="inScriptTitle" required placeholder="e.g., IRUL NAGARAM"
+                            class="w-full rounded-xl bg-voidBlack border border-hairline px-3.5 py-2.5 text-sm font-mono text-electricCyan focus:outline-none focus:border-electricCyan">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-mono text-xs text-mutedSteel mb-1.5">SELECT NARRATION SLOT *</label>
+                    <select id="inTimeSlot"
+                        class="w-full rounded-xl bg-voidBlack border border-hairline px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-electricCyan">
+                        <option value="TOMORROW • 04:30 PM IST (15-Min Live Room)">TOMORROW • 04:30 PM IST (15-Min Live
+                            Room)</option>
+                        <option value="FRIDAY • 11:00 AM IST (Chennai / Mumbai Studio)">FRIDAY • 11:00 AM IST (Chennai /
+                            Mumbai Studio)</option>
+                        <option value="SATURDAY • 03:00 PM IST (15-Min Audio/Deck)">SATURDAY • 03:00 PM IST (15-Min
+                            Audio/Deck)</option>
+                        <option value="MONDAY • 05:15 PM IST (15-Min Live Room)">MONDAY • 05:15 PM IST (15-Min Live
+                            Room)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-mono text-xs text-mutedSteel mb-1.5">2-SENTENCE STORY LOGLINE *</label>
+                    <textarea id="inLogline" rows="3" maxlength="220" required
+                        placeholder="Summarize your protagonist, central conflict, and stakes..."
+                        class="w-full rounded-xl bg-voidBlack border border-hairline px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-electricCyan"></textarea>
+                </div>
+
+                <label
+                    class="flex items-start gap-3 p-3.5 rounded-xl bg-voidBlack/80 border border-verifiedEmerald/30 cursor-pointer">
+                    <input type="checkbox" required checked class="mt-1 accent-emerald-500 w-4 h-4">
+                    <span class="text-xs text-mutedSteel leading-relaxed">
+                        <strong class="text-white">Mutual NDA & Timestamp Agreement:</strong> Both parties confirm the
+                        story concept remains 100% intellectual property of the creator.
+                    </span>
+                </label>
+
+                <div class="pt-2 flex justify-end gap-3">
+                    <button type="button" onclick="closeBookingModal()"
+                        class="px-4 py-2.5 text-xs font-mono text-mutedSteel hover:text-white">ABORT</button>
+                    <button type="submit"
+                        class="px-6 py-3 rounded-xl bg-verifiedEmerald hover:bg-emerald-400 text-voidBlack font-bold text-xs uppercase tracking-wider shadow-[0_0_20px_rgba(16,185,129,0.35)]">
+                        Confirm & Lock Slate →
+                    </button>
+                </div>
+            </form>
+
+            <!-- Instant Confirmation Pass -->
+            <div id="slotConfirmedBox" class="hidden p-6 sm:p-8 text-center space-y-5">
+                <div
+                    class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-verifiedEmerald/15 border border-verifiedEmerald/40 font-mono text-xs font-bold text-verifiedEmerald">
+                    ✓ SLATE LOCKED & NDA STAMPED
+                </div>
+                <h4 class="font-black text-2xl text-white">Screening Room Reserved</h4>
+                <div
+                    class="rounded-2xl bg-voidBlack border border-verifiedEmerald/40 p-5 text-left font-mono text-xs space-y-2">
+                    <div class="flex justify-between border-b border-hairline pb-2">
+                        <span class="text-mutedSteel">PASS CODE</span>
+                        <span id="outPassId" class="text-verifiedEmerald font-bold">NX1-9420-VIP</span>
+                    </div>
+                    <div><span class="text-mutedSteel">PRODUCER:</span> <span id="outProdName"
+                            class="text-white font-bold"></span></div>
+                    <div><span class="text-mutedSteel">PROJECT:</span> <span id="outProjTitle"
+                            class="text-electricCyan font-bold"></span></div>
+                    <div class="pt-2 border-t border-hairline text-cinemaAmber" id="outSlotTime"></div>
+                </div>
+                <button onclick="resetBookingModal()"
+                    class="w-full py-3 rounded-xl bg-electricCyan text-voidBlack font-bold text-xs uppercase">
+                    Return to Kathai NX-1
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: SUBMIT YOUNG FILMMAKER PITCH CARD                            -->
+    <!-- ===================================================================== -->
+    <div id="postPitchModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-voidBlack/85 backdrop-blur-md">
+        <div class="w-full max-w-lg obsidian-glass rounded-3xl border border-hairline shadow-2xl overflow-hidden">
+            <div class="bg-charcoalElevated px-6 py-4 border-b border-hairline flex items-center justify-between">
+                <div>
+                    <span class="font-mono text-[10px] text-electricCyan uppercase tracking-widest block">CYAN SLATE //
+                        CREATOR BOARD</span>
+                    <h3 class="font-bold text-lg text-white">Submit Your Story Pitch</h3>
+                </div>
+                <button onclick="closePostPitchModal()"
+                    class="w-8 h-8 rounded-lg bg-white/5 hover:bg-rose-600 text-white flex items-center justify-center">✕</button>
+            </div>
+
+            <form onsubmit="publishNewPitch(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-mono text-xs text-mutedSteel mb-1">DIRECTOR / WRITER *</label>
+                        <input type="text" id="newDirName" required placeholder="e.g., Meera Krishnan"
+                            class="w-full rounded-xl bg-voidBlack border border-hairline px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-electricCyan">
+                    </div>
+                    <div>
+                        <label class="block font-mono text-xs text-mutedSteel mb-1">WORKING TITLE *</label>
+                        <input type="text" id="newTitle" required placeholder="e.g., SILENT FREQUENCY"
+                            class="w-full rounded-xl bg-voidBlack border border-hairline px-3.5 py-2.5 text-sm font-mono text-electricCyan focus:outline-none focus:border-electricCyan">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-mono text-xs text-mutedSteel mb-1">GENRE *</label>
+                        <select id="newGenre"
+                            class="w-full rounded-xl bg-voidBlack border border-hairline px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-electricCyan">
+                            <option value="Thriller">Thriller</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Drama">Drama</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-mono text-xs text-mutedSteel mb-1">PORTFOLIO PROOF *</label>
+                        <input type="text" id="newProof" value="Short Film Directed • Lookbook Ready"
+                            class="w-full rounded-xl bg-voidBlack border border-hairline px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-electricCyan">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-mono text-xs text-mutedSteel mb-1">2-LINE LOGLINE *</label>
+                    <textarea id="newLogline" rows="3" maxlength="210" required
+                        placeholder="Write a compelling 2-sentence pitch hook..."
+                        class="w-full rounded-xl bg-voidBlack border border-hairline px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-electricCyan"></textarea>
+                </div>
+                <div class="pt-2 flex justify-end gap-3">
+                    <button type="button" onclick="closePostPitchModal()"
+                        class="px-4 py-2 text-xs font-mono text-mutedSteel">CANCEL</button>
+                    <button type="submit"
+                        class="px-6 py-3 rounded-xl bg-electricCyan text-voidBlack font-bold text-xs uppercase">Publish
+                        Pitch Slate →</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: TRIVIA-VERIFIED GENUINE MOVIE RATING GATE                    -->
+    <!-- ===================================================================== -->
+    <div id="triviaRatingModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-voidBlack/85 backdrop-blur-md">
+        <div class="w-full max-w-md obsidian-glass rounded-3xl border border-hairline p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeTriviaModal()"
+                class="absolute top-5 right-5 w-8 h-8 rounded-lg bg-white/5 hover:bg-rose-600 text-white flex items-center justify-center">✕</button>
+
+            <span class="font-mono text-[10px] font-bold text-cinemaAmber uppercase tracking-widest">ANTI-BOT VIEWER
+                GATE</span>
+            <h3 id="triviaFilmHeading" class="font-black text-2xl text-white mt-1 mb-4">MOVIE TITLE</h3>
+
+            <!-- Step 1: Trivia Verification -->
+            <div id="triviaQuestionPane" class="space-y-4">
+                <div class="p-4 rounded-2xl bg-voidBlack border border-cinemaAmber/30">
+                    <div class="font-mono text-[10px] text-cinemaAmber mb-1">SPOILER-FREE SCENE CHECK:</div>
+                    <p id="triviaPromptText" class="text-sm text-white font-medium leading-relaxed"></p>
+                </div>
+                <div id="triviaAnswersList" class="space-y-2"></div>
+                <p id="triviaErrorNotice" class="hidden font-mono text-xs text-rose-500">
+                    ✕ Incorrect answer. Only verified viewers who watched the movie can rate it.
+                </p>
+            </div>
+
+            <!-- Step 2: Unlocked Craft Rating Sliders -->
+            <form id="craftSlidersPane" onsubmit="submitGenuineScore(event)" class="hidden space-y-4">
+                <div
+                    class="p-3 rounded-xl bg-verifiedEmerald/15 border border-verifiedEmerald/40 font-mono text-xs text-verifiedEmerald">
+                    ✓ VIEWER VERIFIED — SCORE EACH CRAFT (1.0 – 10.0)
+                </div>
+
+                <div>
+                    <div class="flex justify-between font-mono text-xs mb-1">
+                        <span class="text-mutedSteel">STORY & SCREENPLAY</span>
+                        <span id="lblStory" class="text-cinemaAmber font-bold">8.5</span>
+                    </div>
+                    <input type="range" id="rngStory" min="1" max="10" step="0.5" value="8.5"
+                        oninput="document.getElementById('lblStory').textContent = Number(this.value).toFixed(1)"
+                        class="w-full precision-slider">
+                </div>
+
+                <div>
+                    <div class="flex justify-between font-mono text-xs mb-1">
+                        <span class="text-mutedSteel">DIRECTION & PACING</span>
+                        <span id="lblDirection" class="text-cinemaAmber font-bold">8.5</span>
+                    </div>
+                    <input type="range" id="rngDirection" min="1" max="10" step="0.5" value="8.5"
+                        oninput="document.getElementById('lblDirection').textContent = Number(this.value).toFixed(1)"
+                        class="w-full precision-slider">
+                </div>
+
+                <div>
+                    <div class="flex justify-between font-mono text-xs mb-1">
+                        <span class="text-mutedSteel">CINEMATOGRAPHY & SOUND</span>
+                        <span id="lblCinema" class="text-cinemaAmber font-bold">9.0</span>
+                    </div>
+                    <input type="range" id="rngCinema" min="1" max="10" step="0.5" value="9.0"
+                        oninput="document.getElementById('lblCinema').textContent = Number(this.value).toFixed(1)"
+                        class="w-full precision-slider">
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3.5 rounded-xl bg-cinemaAmber hover:bg-amber-400 text-voidBlack font-bold text-xs uppercase tracking-wider">
+                    Publish Verified Rating
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- DRAWER: SAVED SCREENING SLATES                                        -->
+    <!-- ===================================================================== -->
+    <div id="passesDrawer" class="fixed inset-0 z-50 hidden justify-end bg-voidBlack/75 backdrop-blur-sm">
+        <div
+            class="w-full max-w-md bg-charcoalPanel border-l border-hairline h-full p-6 flex flex-col justify-between overflow-y-auto">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-hairline">
+                    <div>
+                        <span class="font-mono text-[10px] text-verifiedEmerald uppercase">MY SCHEDULE</span>
+                        <h3 class="font-bold text-xl text-white">Confirmed Pitch Slates</h3>
+                    </div>
+                    <button onclick="togglePassesDrawer()"
+                        class="w-8 h-8 rounded-lg bg-white/5 hover:bg-rose-600 text-white flex items-center justify-center">✕</button>
+                </div>
+                <div id="savedSlatesContainer" class="mt-5 space-y-3"></div>
+            </div>
+            <div class="pt-4 border-t border-hairline">
+                <button onclick="togglePassesDrawer(); openBookingModal(0);"
+                    class="w-full py-3.5 rounded-xl bg-electricCyan text-voidBlack font-bold text-xs uppercase tracking-wider">
+                    + Book New Producer Narration
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: SCROLL-DRIVEN EXPLODED CINEMA RIG ENGINE & APP LOGIC      -->
+    <!-- ===================================================================== -->
+    <script>
+        // =====================================================================
+        // 1. SCROLL-DRIVEN EXPLODED CINEMA CAMERA & 35MM PROJECTOR ENGINE
+        // =====================================================================
+        let targetScrollProgress = 0;
+        let currentScrollProgress = 0;
+        let rigRotationAngle = 0;
+
+        function updateScrollTarget() {
+            const heroSection = document.getElementById('hero-scrollytelling');
+            if (!heroSection) return;
+            const rect = heroSection.getBoundingClientRect();
+            const scrollableDistance = heroSection.offsetHeight - window.innerHeight;
+            if (scrollableDistance <= 0) {
+                targetScrollProgress = 0;
+                return;
+            }
+            const scrolled = -rect.top;
+            targetScrollProgress = Math.max(0, Math.min(1, scrolled / scrollableDistance));
+        }
+
+        function jumpToScrollStage(progressTarget) {
+            const heroSection = document.getElementById('hero-scrollytelling');
+            if (!heroSection) return;
+            const scrollableDistance = heroSection.offsetHeight - window.innerHeight;
+            const targetTop = heroSection.offsetTop + progressTarget * scrollableDistance;
+            window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        }
+
+        function scrubToClick(event, trackEl) {
+            const rect = trackEl.getBoundingClientRect();
+            const clickRatio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+            jumpToScrollStage(clickRatio);
+        }
+
+        window.addEventListener('scroll', updateScrollTarget, { passive: true });
+        window.addEventListener('resize', () => {
+            resizeRigCanvas();
+            resizeWaveformCanvas();
+            updateScrollTarget();
+        });
+
+        const rigCanvas = document.getElementById('explodedRigCanvas');
+        const rigCtx = rigCanvas ? rigCanvas.getContext('2d') : null;
+
+        function resizeRigCanvas() {
+            if (!rigCanvas) return;
+            rigCanvas.width = rigCanvas.offsetWidth || window.innerWidth;
+            rigCanvas.height = rigCanvas.offsetHeight || window.innerHeight;
+        }
+
+        function drawExplodedCinemaRig(progress) {
+            if (!rigCtx || !rigCanvas) return;
+            const w = rigCanvas.width;
+            const h = rigCanvas.height;
+            rigCtx.clearRect(0, 0, w, h);
+
+            const cx = w * 0.5;
+            const cy = h * 0.52;
+            const scale = Math.min(w, h) / 850;
+            const explodeFactor = Math.sin(progress * Math.PI) * 1.15;
+
+            rigCtx.save();
+            rigCtx.translate(cx, cy);
+            rigCtx.scale(scale, scale);
+
+            // Outer Optical Telemetry Rings
+            rigCtx.strokeStyle = 'rgba(0, 168, 255, 0.16)';
+            rigCtx.lineWidth = 1.5;
+            rigCtx.beginPath();
+            rigCtx.arc(0, 0, 260 + explodeFactor * 45, 0, Math.PI * 2);
+            rigCtx.stroke();
+
+            rigCtx.setLineDash([8, 8]);
+            rigCtx.strokeStyle = 'rgba(16, 185, 129, 0.22)';
+            rigCtx.beginPath();
+            rigCtx.arc(0, 0, 210 + explodeFactor * 30, rigRotationAngle * 0.4, rigRotationAngle * 0.4 + Math.PI * 1.65);
+            rigCtx.stroke();
+            rigCtx.setLineDash([]);
+
+            // Layer 1 (Back): 35mm Dual Film Reels & Magazine
+            const backOffset = -135 * explodeFactor;
+            rigCtx.save();
+            rigCtx.translate(backOffset, -30 * explodeFactor);
+            [-55, 55].forEach((rx, idx) => {
+                rigCtx.save();
+                rigCtx.translate(rx, -95);
+                rigCtx.rotate(rigRotationAngle * (idx === 0 ? 1 : -1));
+                rigCtx.fillStyle = 'rgba(14, 17, 23, 0.9)';
+                rigCtx.strokeStyle = '#00A8FF';
+                rigCtx.lineWidth = 2;
+                rigCtx.beginPath();
+                rigCtx.arc(0, 0, 44, 0, Math.PI * 2);
+                rigCtx.fill();
+                rigCtx.stroke();
+
+                for (let s = 0; s < 6; s++) {
+                    const a = (s * Math.PI * 2) / 6;
+                    rigCtx.fillStyle = 'rgba(0, 168, 255, 0.25)';
+                    rigCtx.beginPath();
+                    rigCtx.arc(Math.cos(a) * 22, Math.sin(a) * 22, 8, 0, Math.PI * 2);
+                    rigCtx.fill();
+                }
+                rigCtx.restore();
+            });
+            rigCtx.restore();
+
+            // Layer 2 (Core): Digital Cinema Sensor & Script Core Chassis
+            rigCtx.save();
+            rigCtx.fillStyle = 'rgba(21, 25, 35, 0.92)';
+            rigCtx.strokeStyle = '#38BDF8';
+            rigCtx.lineWidth = 2;
+            rigCtx.beginPath();
+            rigCtx.roundRect(-95, -62, 190, 124, 16);
+            rigCtx.fill();
+            rigCtx.stroke();
+
+            // Glowing Sensor Gate
+            const sensorGlow = rigCtx.createLinearGradient(-45, -30, 45, 30);
+            sensorGlow.addColorStop(0, 'rgba(0, 168, 255, 0.35)');
+            sensorGlow.addColorStop(0.5, 'rgba(16, 185, 129, 0.35)');
+            sensorGlow.addColorStop(1, 'rgba(245, 158, 11, 0.35)');
+            rigCtx.fillStyle = sensorGlow;
+            rigCtx.fillRect(-48, -28, 96, 56);
+            rigCtx.strokeStyle = '#10B981';
+            rigCtx.strokeRect(-48, -28, 96, 56);
+            rigCtx.restore();
+
+            // Layer 3 (Front): Anamorphic Cinema Lens Elements
+            const frontOffset = 145 * explodeFactor;
+            [
+                { dx: 0.45, r: 52, color: '#00A8FF' },
+                { dx: 0.85, r: 42, color: '#10B981' },
+                { dx: 1.25, r: 62, color: '#F59E0B' }
+            ].forEach((el) => {
+                rigCtx.save();
+                rigCtx.translate(frontOffset * el.dx, 24 * explodeFactor * el.dx);
+                rigCtx.strokeStyle = el.color;
+                rigCtx.lineWidth = 2.2;
+                rigCtx.fillStyle = 'rgba(5, 6, 8, 0.72)';
+                rigCtx.beginPath();
+                rigCtx.arc(0, 0, el.r, 0, Math.PI * 2);
+                rigCtx.fill();
+                rigCtx.stroke();
+
+                // Optical Flare Streak
+                rigCtx.strokeStyle = 'rgba(0, 168, 255, 0.25)';
+                rigCtx.beginPath();
+                rigCtx.moveTo(-el.r * 1.4, 0);
+                rigCtx.lineTo(el.r * 1.4, 0);
+                rigCtx.stroke();
+                rigCtx.restore();
+            });
+
+            rigCtx.restore();
+        }
+
+        function updateNarrativeStages(progress) {
+            // Update frame counter & scrubber progress bar
+            const frameNum = Math.round(progress * 240);
+            const frameEl = document.getElementById('navFrameCounter');
+            if (frameEl) frameEl.textContent = String(frameNum).padStart(3, '0');
+
+            const fillEl = document.getElementById('scrubberProgressFill');
+            if (fillEl) fillEl.style.width = `${(progress * 100).toFixed(1)}%`;
+
+            // Determine active stage index (0..4)
+            let activeIdx = 0;
+            if (progress >= 0.84) activeIdx = 4;
+            else if (progress >= 0.63) activeIdx = 3;
+            else if (progress >= 0.41) activeIdx = 2;
+            else if (progress >= 0.19) activeIdx = 1;
+
+            for (let i = 0; i < 5; i++) {
+                const stageEl = document.getElementById(`stage-${i}`);
+                const tabEl = document.getElementById(`tab-stage-${i}`);
+                if (stageEl) {
+                    if (i === activeIdx) {
+                        stageEl.classList.add('active-stage');
+                        stageEl.style.opacity = '1';
+                        stageEl.style.transform = i === 0 || i === 4 ? 'translateY(0px)' : 'translateY(-50%)';
+                    } else {
+                        stageEl.classList.remove('active-stage');
+                        stageEl.style.opacity = '0';
+                        stageEl.style.transform = i === 0 || i === 4 ? 'translateY(18px)' : 'translateY(calc(-50% + 18px))';
+                    }
+                }
+                if (tabEl) {
+                    tabEl.className = i === activeIdx
+                        ? 'scrubber-tab text-electricCyan font-bold transition-colors truncate'
+                        : 'scrubber-tab text-mutedSteel hover:text-white transition-colors truncate';
+                }
+            }
+        }
+
+        // =====================================================================
+        // 1B. MODULAR SUBSYSTEM ARCHITECTURE & PITCH SIMULATOR ENGINES
+        // =====================================================================
+        const subsystemsData = [
+            {
+                code: "SUBSYSTEM 01 // YOUNG FILMMAKER PITCH ENGINE",
+                shortTitle: "01. Pitch Engine",
+                tag: "LOGLINE & DECK",
+                title: "Structured Logline & Lookbook Packaging",
+                desc: "Young writers and debut directors format their core dramatic question, character stakes, and visual references into an encrypted pitch slate ready for live 15-minute producer narration.",
+                kernel: "NX1_PITCH_KERNEL_V2.4",
+                metrics: [
+                    { label: "FORMAT TIME", val: "15 MIN" },
+                    { label: "HASH SEAL", val: "SHA-256" },
+                    { label: "GATEKEEPER DELAY", val: "0 DAYS" }
+                ],
+                logs: [
+                    "[OK] Initializing 2-sentence dramatic hook parser...",
+                    "[OK] Generating SHA-256 timestamp certificate for creator IP...",
+                    "[READY] Slate packaged for live 1-on-1 producer narration."
+                ]
+            },
+            {
+                code: "SUBSYSTEM 02 // NDA VAULT & IP GUARD",
+                shortTitle: "02. NDA IP Vault",
+                tag: "256-BIT LEGAL",
+                title: "Mutual Non-Disclosure & Timestamp Ledger",
+                desc: "Every narration appointment automatically generates a dual-signed digital timestamp proving authorship before a single scene is spoken aloud.",
+                kernel: "NX1_NDA_LEDGER_V1.9",
+                metrics: [
+                    { label: "IP OWNERSHIP", val: "100% CREATOR" },
+                    { label: "ENCRYPTION", val: "AES-256" },
+                    { label: "AUDIT TRAIL", val: "IMMUTABLE" }
+                ],
+                logs: [
+                    "[OK] Binding creator & studio digital signatures...",
+                    "[OK] Recording immutable UTC narration timestamp...",
+                    "[SEALED] Story concept protected under Mutual NDA."
+                ]
+            },
+            {
+                code: "SUBSYSTEM 03 // MANDATE MATCHER",
+                shortTitle: "03. Mandate Match",
+                tag: "GENRE & BUDGET",
+                title: "Real-Time Producer Mandate Alignment",
+                desc: "Matches emerging filmmakers directly with active production houses based on budget tier, language slate, and current greenlight appetite.",
+                kernel: "NX1_MANDATE_SYNC_V3.1",
+                metrics: [
+                    { label: "MATCH ACCURACY", val: "98.4%" },
+                    { label: "BUDGET TIERS", val: "₹50L–₹15Cr" },
+                    { label: "LANGUAGES", val: "PAN-INDIA" }
+                ],
+                logs: [
+                    "[SCAN] Indexing active mandates across 4 regional industries...",
+                    "[MATCH] Filtering debut-friendly production slates...",
+                    "[ACTIVE] Direct calendar slots unlocked."
+                ]
+            },
+            {
+                code: "SUBSYSTEM 04 // LIVE RELEASE TELEMETRY",
+                shortTitle: "04. Release Pulse",
+                tag: "THEATRE & OTT",
+                title: "Verified Theatrical & OTT Milestone Tracker",
+                desc: "Tracks real-time post-production, censor clearance, trailer drops, and release windows across Indian theatrical and streaming slates.",
+                kernel: "NX1_RELEASE_PULSE_V2.0",
+                metrics: [
+                    { label: "FRAME SYNC", val: "24 FPS" },
+                    { label: "LATENCY", val: "< 120 MS" },
+                    { label: "FORMATS", val: "IMAX / OTT" }
+                ],
+                logs: [
+                    "[FEED] Syncing theatrical censor & DI grading milestones...",
+                    "[FEED] Updating pan-India OTT premiere schedules...",
+                    "[LIVE] Release pulse telemetry online."
+                ]
+            },
+            {
+                code: "SUBSYSTEM 05 // ANTI-BOT RATING GATE",
+                shortTitle: "05. Anti-Bot Gate",
+                tag: "TRIVIA VERIFIED",
+                title: "Spoiler-Free Scene Verification Protocol",
+                desc: "Eliminates review bombing by requiring viewers to answer a randomized scene-specific question before unlocking 3-axis craft scoring.",
+                kernel: "NX1_TRIVIA_SHIELD_V4.0",
+                metrics: [
+                    { label: "BOT NOISE", val: "0.00%" },
+                    { label: "CRAFT AXES", val: "3 METRICS" },
+                    { label: "INTEGRITY", val: "VERIFIED" }
+                ],
+                logs: [
+                    "[SHIELD] Challenging incoming rating request with scene check...",
+                    "[PASS] Viewer authenticity confirmed in 1.8s...",
+                    "[COMMIT] Weighted Story, Direction & Camera scores updated."
+                ]
+            }
+        ];
+
+        let activeSubsystemIdx = 0;
+
+        function renderSubsystemArchitecture(idx = 0) {
+            activeSubsystemIdx = idx;
+            const grid = document.getElementById('subsystemCardsGrid');
+            if (grid) {
+                grid.innerHTML = subsystemsData.map((s, i) => `
+                    <button type="button" onclick="renderSubsystemArchitecture(${i})" class="text-left p-4 rounded-2xl border transition-all ${i === idx
+                        ? 'bg-charcoalElevated border-electricCyan shadow-[0_0_22px_rgba(0,168,255,0.22)]'
+                        : 'bg-charcoalPanel/70 border-hairline hover:border-white/25'
+                    }">
+                        <span class="font-mono text-[10px] ${i === idx ? 'text-electricCyan' : 'text-mutedSteel'} block mb-1">${s.tag}</span>
+                        <div class="font-bold text-sm text-white">${s.shortTitle}</div>
+                    </button>
+                `).join('');
+            }
+
+            const current = subsystemsData[idx];
+            const tagEl = document.getElementById('subsysCodeTag');
+            const titleEl = document.getElementById('subsysTitle');
+            const descEl = document.getElementById('subsysDesc');
+            const metricsEl = document.getElementById('subsysMetricsRow');
+            const kernelEl = document.getElementById('subsysKernelTitle');
+            const linesEl = document.getElementById('subsysTerminalLines');
+
+            if (tagEl) tagEl.textContent = current.code;
+            if (titleEl) titleEl.textContent = current.title;
+            if (descEl) descEl.textContent = current.desc;
+            if (kernelEl) kernelEl.textContent = current.kernel;
+
+            if (metricsEl) {
+                metricsEl.innerHTML = current.metrics.map(m => `
+                    <div>
+                        <div class="text-sm sm:text-base font-bold text-white">${m.val}</div>
+                        <div class="text-[10px] text-mutedSteel uppercase">${m.label}</div>
+                    </div>
+                `).join('');
+            }
+
+            if (linesEl) {
+                linesEl.innerHTML = current.logs.map((line, lineIdx) => `
+                    <div class="${lineIdx === 2 ? 'text-verifiedEmerald' : 'text-zinc-300'}">${line}</div>
+                `).join('');
+            }
+        }
+
+        // Pitch Match Simulator State & Waveform
+        let simSelectedGenre = 'Thriller';
+        let waveformPhase = 0;
+
+        function setSimGenre(genre, btnEl) {
+            simSelectedGenre = genre;
+            document.querySelectorAll('.sim-genre-btn').forEach(btn => {
+                btn.className = 'sim-genre-btn py-2.5 px-3 rounded-xl bg-voidBlack text-mutedSteel border border-hairline hover:text-white transition-all';
+            });
+            if (btnEl) {
+                btnEl.className = 'sim-genre-btn py-2.5 px-3 rounded-xl bg-electricCyan text-voidBlack font-bold transition-all';
+            }
+            updatePitchSimulator();
+        }
+
+        function updatePitchSimulator() {
+            const budgetSlider = document.getElementById('simBudgetSlider');
+            const durationSlider = document.getElementById('simDurationSlider');
+            if (!budgetSlider || !durationSlider) return;
+
+            const bVal = parseInt(budgetSlider.value, 10);
+            const dVal = parseInt(durationSlider.value, 10);
+
+            const budgetLabels = {
+                1: '₹50L (Micro-Indie)',
+                2: '₹2.5 Cr (Mid-Indie)',
+                3: '₹6.0 Cr (Theatrical)',
+                4: '₹10 Cr (Studio Slate)',
+                5: '₹15 Cr+ (Tentpole)'
+            };
+
+            const genreBonuses = {
+                'Thriller': { producers: 14, prob: 94.2, slot: 'TODAY 5PM' },
+                'Sci-Fi': { producers: 9, prob: 91.8, slot: 'TOMORROW 11AM' },
+                'Drama': { producers: 16, prob: 95.6, slot: 'TODAY 6:30PM' },
+                'Comedy': { producers: 11, prob: 89.4, slot: 'FRIDAY 3PM' }
+            };
+
+            const base = genreBonuses[simSelectedGenre] || genreBonuses['Thriller'];
+            const adjustedProducers = Math.max(4, base.producers - (bVal - 2) * 2);
+            const adjustedProb = Math.min(98.9, base.prob + (dVal === 15 ? 1.4 : dVal > 25 ? -1.8 : 0)).toFixed(1);
+
+            document.getElementById('simBudgetDisplay').textContent = budgetLabels[bVal] || budgetLabels[2];
+            document.getElementById('simDurationDisplay').textContent = `${dVal} MIN (${dVal <= 15 ? 'ELEVATOR' : dVal <= 30 ? 'TREATMENT' : 'FULL SCRIPT'})`;
+            document.getElementById('simMatchCount').textContent = `${adjustedProducers} ACTIVE`;
+            document.getElementById('simGreenlightScore').textContent = `${adjustedProb}% (HIGH)`;
+            document.getElementById('simNextSlot').textContent = base.slot;
+        }
+
+        const waveCanvas = document.getElementById('pitchWaveformCanvas');
+        const waveCtx = waveCanvas ? waveCanvas.getContext('2d') : null;
+
+        function resizeWaveformCanvas() {
+            if (!waveCanvas) return;
+            waveCanvas.width = waveCanvas.offsetWidth || 500;
+            waveCanvas.height = waveCanvas.offsetHeight || 144;
+        }
+
+        function drawPitchWaveform() {
+            if (!waveCtx || !waveCanvas) return;
+            const w = waveCanvas.width;
+            const h = waveCanvas.height;
+            waveCtx.clearRect(0, 0, w, h);
+
+            waveformPhase += 0.05;
+            const budgetFactor = parseInt((document.getElementById('simBudgetSlider') || { value: 2 }).value, 10);
+            const durationFactor = parseInt((document.getElementById('simDurationSlider') || { value: 15 }).value, 10);
+
+            // Draw two harmonic story-pacing waves
+            [
+                { color: '#00A8FF', amp: 18 + budgetFactor * 5, freq: 0.022, speed: 1 },
+                { color: '#10B981', amp: 12 + (durationFactor / 5) * 3, freq: 0.035, speed: -1.3 }
+            ].forEach(wave => {
+                waveCtx.beginPath();
+                waveCtx.strokeStyle = wave.color;
+                waveCtx.lineWidth = 2;
+                for (let x = 0; x <= w; x += 4) {
+                    const envelope = Math.sin((x / w) * Math.PI);
+                    const y = h / 2 + Math.sin(x * wave.freq + waveformPhase * wave.speed) * wave.amp * envelope;
+                    if (x === 0) waveCtx.moveTo(x, y);
+                    else waveCtx.lineTo(x, y);
+                }
+                waveCtx.stroke();
+            });
+        }
+
+        function animateScrollytellingLoop() {
+            currentScrollProgress += (targetScrollProgress - currentScrollProgress) * 0.1;
+            rigRotationAngle += 0.008;
+
+            drawExplodedCinemaRig(currentScrollProgress);
+            updateNarrativeStages(currentScrollProgress);
+            drawPitchWaveform();
+
+            requestAnimationFrame(animateScrollytellingLoop);
+        }
+
+        // =====================================================================
+        // 2. INDIAN CINEMA PRODUCERS, YOUNG FILMMAKERS & GENUINE RATINGS DATA
+        // =====================================================================
+        const producersData = [
+            {
+                id: 0,
+                name: "S.R. Prabhu",
+                studio: "DREAM WARRIOR PICTURES",
+                languages: "Tamil • Telugu",
+                genres: ["Thriller", "Action", "Sci-Fi"],
+                budget: "₹3 Cr – ₹15 Cr (Debut & Mid-Scale)",
+                mandate: "Backing high-concept rooted thrillers, gripping action-dramas, and fresh debut directors with tight, bound screenplays.",
+                credits: "Kaithi • Aruvi • Oke Oka Jeevitham • Maanagaram",
+                nextSlot: "TOMORROW • 04:30 PM IST",
+                initials: "SP"
+            },
+            {
+                id: 1,
+                name: "Karthik Subbaraj",
+                studio: "STONE BENCH FILMS",
+                languages: "Tamil • Pan-India",
+                genres: ["Thriller", "Drama", "Action"],
+                budget: "₹1 Cr – ₹8 Cr (Indie & Debut Slate)",
+                mandate: "Championing bold genre experiments, dark noir comedies, and fearless independent voices from regional towns.",
+                credits: "Jigarthanda DoubleX • Mercury • Vaazhl • Petta",
+                nextSlot: "FRIDAY • 11:00 AM IST",
+                initials: "KS"
+            },
+            {
+                id: 2,
+                name: "Siddharth Roy Kapur",
+                studio: "ROY KAPUR FILMS",
+                languages: "Hindi • Pan-India",
+                genres: ["Drama", "Sci-Fi", "Thriller"],
+                budget: "₹5 Cr – ₹15 Cr (Theatrical & OTT)",
+                mandate: "Seeking resonant human stories, gripping investigative dramas, and high-concept prestige films with universal Indian appeal.",
+                credits: "Dangal • Rocket Boys • Chhello Show • The Sky Is Pink",
+                nextSlot: "SATURDAY • 03:00 PM IST",
+                initials: "SR"
+            },
+            {
+                id: 3,
+                name: "Prithviraj & Supriya Menon",
+                studio: "PRITHVIRAJ PRODUCTIONS",
+                languages: "Malayalam • Pan-India",
+                genres: ["Drama", "Thriller", "Action"],
+                budget: "₹2 Cr – ₹12 Cr (Content-First)",
+                mandate: "Looking for layered socio-political thrillers, sharp family satires, and visually ambitious Malayalam & pan-Indian narratives.",
+                credits: "Jana Gana Mana • Jaya Jaya Jaya Jaya Hey • Aadujeevitham",
+                nextSlot: "MONDAY • 05:15 PM IST",
+                initials: "PS"
+            }
+        ];
+
+        let filmmakersData = [
+            {
+                name: "Vetrivel Murugan",
+                role: "Writer & Debut Director • Chennai",
+                title: "KADALAI POO (TAMIL)",
+                genre: "Thriller",
+                logline: "When a night-shift port crane operator in Thoothukudi intercepts an encrypted marine radio frequency, he uncovers a smuggling syndicate inside his own dockyard.",
+                proof: "Winner: Chennai Indie Shorts • 120-Page Bound Script",
+                initials: "VM"
+            },
+            {
+                name: "Anirudh Deshmukh",
+                role: "Screenwriter • Pune / Mumbai",
+                title: "SHUNYA KAL (HINDI)",
+                genre: "Sci-Fi",
+                logline: "In 1999 ISRO Sriharikota, a junior telemetry engineer detects a 12-second loop in satellite data that predicts an impending cyclone before meteorological instruments register it.",
+                proof: "NFDC Screenwriters' Lab Finalist • Lookbook Ready",
+                initials: "AD"
+            },
+            {
+                name: "Nandini Varma",
+                role: "Emerging Filmmaker • Kochi",
+                title: "MAZHAYUDE PUSTHAKAM (MALAYALAM)",
+                genre: "Drama",
+                logline: "During the 2018 Kerala floods, a retired librarian in Alappuzha risks everything to rescue three centuries-old palm-leaf manuscripts sought by rival heirs.",
+                proof: "2 Festival Short Films • Full Pitch Deck Attached",
+                initials: "NV"
+            }
+        ];
+
+        let moviesList = [
+            {
+                id: 0,
+                title: "MAHARAJA",
+                format: "THEATRICAL",
+                releaseDate: "TAMIL • PAN-INDIA HIT",
+                status: "VERIFIED BLOCKBUSTER",
+                genre: "Non-Linear Neo-Noir",
+                verifiedCount: 4820,
+                story: 9.5,
+                direction: 9.4,
+                cinema: 9.1,
+                question: "What everyday household object does the barber Maharaja insist was stolen from his home?",
+                options: ["An iron dustbin named Lakshmi", "A brass wall clock", "A vintage transistor radio"],
+                correctIdx: 0
+            },
+            {
+                id: 1,
+                title: "MANJUMMEL BOYS",
+                format: "OTT",
+                releaseDate: "MALAYALAM • STREAMING",
+                status: "CULT SURVIVAL HIT",
+                genre: "Survival Thriller",
+                verifiedCount: 5310,
+                story: 9.3,
+                direction: 9.6,
+                cinema: 9.5,
+                question: "Which restricted cave system in Kodaikanal do the friends explore during their trip?",
+                options: ["Guna Caves (Devil's Kitchen)", "Edakkal Caves", "Borra Caves"],
+                correctIdx: 0
+            },
+            {
+                id: 2,
+                title: "12TH FAIL",
+                format: "OTT",
+                releaseDate: "HINDI • STREAMING",
+                status: "NATIONAL AWARD WINNER",
+                genre: "Biographical Drama",
+                verifiedCount: 6190,
+                story: 9.6,
+                direction: 9.5,
+                cinema: 9.0,
+                question: "Which competitive civil services examination does Manoj Kumar Sharma strive to pass?",
+                options: ["UPSC Civil Services", "GATE Engineering", "CAT Management"],
+                correctIdx: 0
+            },
+            {
+                id: 3,
+                title: "KALKI 2898 AD",
+                format: "THEATRICAL",
+                releaseDate: "TELUGU • PAN-INDIA",
+                status: "SEQUEL IN PRODUCTION",
+                genre: "Mythological Sci-Fi",
+                verifiedCount: 4415,
+                story: 8.6,
+                direction: 8.9,
+                cinema: 9.6,
+                question: "What is the name of Bhairava's AI-powered futuristic vehicle companion?",
+                options: ["Bujji", "Garuda", "Vayu"],
+                correctIdx: 0
+            },
+            {
+                id: 4,
+                title: "AMARAN",
+                format: "THEATRICAL",
+                releaseDate: "TAMIL • PAN-INDIA",
+                status: "THEATRICAL TRENDING",
+                genre: "Biographical War Drama",
+                verifiedCount: 3980,
+                story: 9.2,
+                direction: 9.3,
+                cinema: 9.4,
+                question: "Which real-life Indian Army officer's life and valor does the film chronicle?",
+                options: ["Major Mukund Varadarajan", "Captain Vikram Batra", "Major Sandeep Unnikrishnan"],
+                correctIdx: 0
+            },
+            {
+                id: 5,
+                title: "VIDUTHALAI PART 2",
+                format: "THEATRICAL",
+                releaseDate: "TAMIL • UPCOMING SLATE",
+                status: "FINAL MIX & CENSOR",
+                genre: "Period Political Drama",
+                verifiedCount: 2890,
+                story: 9.4,
+                direction: 9.5,
+                cinema: 9.3,
+                question: "Who portrays the schoolteacher-turned-revolutionary leader Perumal Vaathiyaar?",
+                options: ["Vijay Sethupathi", "Soori", "Kishore"],
+                correctIdx: 0
+            }
+        ];
+
+        let bookedSlates = [];
+        let activeTriviaMovieId = null;
+
+        // Render Verified Producers (Emerald Cards)
+        function renderProducers(genreFilter = 'All') {
+            const grid = document.getElementById('verifiedProducersGrid');
+            const list = genreFilter === 'All'
+                ? producersData
+                : producersData.filter(p => p.genres.includes(genreFilter));
+
+            grid.innerHTML = list.map(p => `
+                <div class="obsidian-glass rounded-2xl p-6 border-l-4 border-l-verifiedEmerald flex flex-col justify-between hover:border-verifiedEmerald/60 transition-all">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-xl bg-verifiedEmerald/15 border border-verifiedEmerald/40 text-verifiedEmerald font-mono font-bold text-base flex items-center justify-center">
+                                    ${p.initials}
+                                </div>
+                                <div>
+                                    <span class="font-mono text-[10px] font-bold text-verifiedEmerald uppercase tracking-wider block">
+                                        ✓ VERIFIED PRODUCER • ${p.studio}
+                                    </span>
+                                    <h3 class="font-bold text-xl text-white mt-0.5">${p.name}</h3>
+                                    <span class="font-mono text-[10px] text-mutedSteel">${p.languages}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-[11px]">
+                            ${p.genres.map(g => `<span class="px-2.5 py-1 rounded bg-verifiedEmerald/10 text-verifiedEmerald border border-verifiedEmerald/25">${g}</span>`).join('')}
+                            <span class="px-2.5 py-1 rounded bg-voidBlack text-zinc-300 border border-hairline">${p.budget}</span>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-voidBlack/80 border border-hairline mb-3">
+                            <span class="font-mono text-[10px] text-mutedSteel uppercase block mb-1">OPEN STORY MANDATE:</span>
+                            <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">"${p.mandate}"</p>
+                        </div>
+
+                        <div class="font-mono text-[11px] text-cinemaAmber mb-5">
+                            🎬 NOTABLE CREDITS: <span class="text-zinc-300">${p.credits}</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="font-mono text-[11px]">
+                            <span class="text-mutedSteel block">NEXT AVAILABLE SLOT</span>
+                            <span class="text-verifiedEmerald font-bold">${p.nextSlot}</span>
+                        </div>
+                        <button onclick="openBookingModal(${p.id})" class="px-5 py-2.5 rounded-xl bg-verifiedEmerald hover:bg-emerald-400 text-voidBlack font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_18px_rgba(16,185,129,0.25)]">
+                            Book 15-Min Narration →
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('producerFilterGroup').addEventListener('click', (e) => {
+            if (!e.target.classList.contains('p-filter-btn')) return;
+            document.querySelectorAll('.p-filter-btn').forEach(b => {
+                b.className = 'p-filter-btn px-3.5 py-2 rounded-lg bg-charcoalPanel text-mutedSteel border border-hairline hover:text-white';
+            });
+            e.target.className = 'p-filter-btn px-3.5 py-2 rounded-lg bg-verifiedEmerald text-voidBlack font-bold';
+            renderProducers(e.target.dataset.filter);
+        });
+
+        // Render Young Filmmakers (Cyan Cards)
+        function renderFilmmakers() {
+            const grid = document.getElementById('youngFilmmakersGrid');
+            grid.innerHTML = filmmakersData.map(f => `
+                <div class="obsidian-glass rounded-2xl p-6 border-l-4 border-l-electricCyan flex flex-col justify-between hover:border-electricCyan/60 transition-all">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-electricCyan/15 border border-electricCyan/40 text-electricCyan font-mono font-bold text-sm flex items-center justify-center">
+                                ${f.initials}
+                            </div>
+                            <div>
+                                <span class="font-mono text-[10px] font-bold text-electricCyan uppercase block">★ YOUNG FILMMAKER</span>
+                                <h3 class="font-bold text-base text-white">${f.name}</h3>
+                                <span class="text-xs text-mutedSteel">${f.role}</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="font-mono font-bold text-sm text-white">${f.title}</div>
+                            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-electricCyan/10 text-electricCyan font-mono text-[11px]">${f.genre}</span>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-mutedSteel leading-relaxed mb-4">
+                            "${f.logline}"
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-hairline space-y-3">
+                        <div class="font-mono text-[11px] text-zinc-300 bg-voidBlack/70 px-3 py-1.5 rounded-lg border border-hairline">
+                            ${f.proof}
+                        </div>
+                        <button onclick="openBookingModal(0, '${f.title.replace(/'/g, "\\'")}', '${f.name.replace(/'/g, "\\'")}')" class="w-full py-2.5 rounded-xl bg-electricCyan/15 hover:bg-electricCyan text-electricCyan hover:text-voidBlack border border-electricCyan/40 font-bold text-xs uppercase tracking-wider transition-all">
+                            Pitch Story to Producer →
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Upcoming Movie Updates & Trivia-Verified Genuine Ratings
+        function renderMoviesUpdates(formatFilter = 'ALL') {
+            const grid = document.getElementById('moviesUpdatesGrid');
+            const filtered = formatFilter === 'ALL'
+                ? moviesList
+                : moviesList.filter(m => m.format === formatFilter);
+
+            grid.innerHTML = filtered.map(m => {
+                const overall = ((m.story + m.direction + m.cinema) / 3).toFixed(1);
+                return `
+                    <div class="obsidian-glass rounded-2xl p-6 border-t-4 border-t-cinemaAmber flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-1.5">
+                                        <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold ${m.format === 'THEATRICAL' ? 'bg-cinemaAmber text-voidBlack' : 'bg-electricCyan text-voidBlack'}">
+                                            ${m.format}
+                                        </span>
+                                        <span class="font-mono text-[10px] text-verifiedEmerald font-bold">● ${m.status}</span>
+                                    </div>
+                                    <h3 class="font-extrabold text-xl text-white">${m.title}</h3>
+                                    <span class="font-mono text-[11px] text-mutedSteel">${m.releaseDate} • ${m.genre}</span>
+                                </div>
+
+                                <div class="text-right bg-voidBlack px-3 py-2 rounded-xl border border-cinemaAmber/40">
+                                    <span class="font-mono font-bold text-xl text-cinemaAmber block leading-none">${overall}</span>
+                                    <span class="font-mono text-[9px] text-mutedSteel uppercase">VERIFIED</span>
+                                </div>
+                            </div>
+
+                            <!-- 3-Axis Craft Bars -->
+                            <div class="space-y-3 my-5 font-mono text-xs">
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-mutedSteel">STORY & SCRIPT</span>
+                                        <span class="text-white font-bold">${m.story.toFixed(1)}/10</span>
+                                    </div>
+                                    <div class="h-1.5 rounded-full bg-voidBlack overflow-hidden">
+                                        <div class="h-full bg-electricCyan rounded-full" style="width: ${m.story * 10}%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-mutedSteel">DIRECTION</span>
+                                        <span class="text-white font-bold">${m.direction.toFixed(1)}/10</span>
+                                    </div>
+                                    <div class="h-1.5 rounded-full bg-voidBlack overflow-hidden">
+                                        <div class="h-full bg-verifiedEmerald rounded-full" style="width: ${m.direction * 10}%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-mutedSteel">CINEMATOGRAPHY</span>
+                                        <span class="text-white font-bold">${m.cinema.toFixed(1)}/10</span>
+                                    </div>
+                                    <div class="h-1.5 rounded-full bg-voidBlack overflow-hidden">
+                                        <div class="h-full bg-cinemaAmber rounded-full" style="width: ${m.cinema * 10}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-hairline flex items-center justify-between">
+                            <span class="font-mono text-[11px] text-verifiedEmerald">✓ ${m.verifiedCount.toLocaleString()} verified viewers</span>
+                            <button onclick="openTriviaModal(${m.id})" class="px-4 py-2 rounded-xl bg-cinemaAmber/15 hover:bg-cinemaAmber text-cinemaAmber hover:text-voidBlack border border-cinemaAmber/40 font-mono text-xs font-bold transition-all">
+                                Verify & Rate
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterMoviesList(fmt) {
+            ['movAllBtn', 'movTheatricalBtn', 'movOttBtn'].forEach(id => {
+                document.getElementById(id).className = 'px-3.5 py-2 rounded-lg bg-charcoalPanel text-mutedSteel border border-hairline hover:text-white';
+            });
+            const activeId = fmt === 'ALL' ? 'movAllBtn' : fmt === 'THEATRICAL' ? 'movTheatricalBtn' : 'movOttBtn';
+            document.getElementById(activeId).className = 'px-3.5 py-2 rounded-lg bg-cinemaAmber text-voidBlack font-bold';
+            renderMoviesUpdates(fmt);
+        }
+
+        // =====================================================================
+        // 5. MODALS & DRAWERS HANDLERS
+        // =====================================================================
+        function openBookingModal(prodId = 0, preTitle = '', preName = '') {
+            const p = producersData.find(item => item.id === prodId) || producersData[0];
+            document.getElementById('modalProdId').value = p.id;
+            document.getElementById('modalProdTitle').textContent = `Pitch to ${p.name} (${p.studio})`;
+            if (preTitle) document.getElementById('inScriptTitle').value = preTitle;
+            if (preName) document.getElementById('inFilmmakerName').value = preName;
+
+            document.getElementById('bookSlotForm').classList.remove('hidden');
+            document.getElementById('slotConfirmedBox').classList.add('hidden');
+
+            const m = document.getElementById('bookingModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const m = document.getElementById('bookingModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function submitSlotBooking(e) {
+            e.preventDefault();
+            const pId = parseInt(document.getElementById('modalProdId').value, 10);
+            const producer = producersData.find(p => p.id === pId) || producersData[0];
+            const filmmaker = document.getElementById('inFilmmakerName').value.trim();
+            const title = document.getElementById('inScriptTitle').value.trim().toUpperCase();
+            const slot = document.getElementById('inTimeSlot').value;
+            const passId = `NX1-${Math.floor(1000 + Math.random() * 9000)}-VIP`;
+
+            bookedSlates.unshift({ passId, producer: `${producer.name} (${producer.studio})`, filmmaker, title, slot });
+            document.getElementById('slateBadgeCount').textContent = bookedSlates.length;
+            renderSavedSlatesDrawer();
+
+            document.getElementById('outPassId').textContent = passId;
+            document.getElementById('outProdName').textContent = `${producer.name} (${producer.studio})`;
+            document.getElementById('outProjTitle').textContent = title;
+            document.getElementById('outSlotTime').textContent = slot;
+
+            document.getElementById('bookSlotForm').classList.add('hidden');
+            document.getElementById('slotConfirmedBox').classList.remove('hidden');
+        }
+
+        function resetBookingModal() {
+            document.getElementById('bookSlotForm').reset();
+            closeBookingModal();
+        }
+
+        function togglePassesDrawer() {
+            const d = document.getElementById('passesDrawer');
+            if (d.classList.contains('hidden')) {
+                renderSavedSlatesDrawer();
+                d.classList.remove('hidden');
+                d.classList.add('flex');
+            } else {
+                d.classList.add('hidden');
+                d.classList.remove('flex');
+            }
+        }
+
+        function renderSavedSlatesDrawer() {
+            const box = document.getElementById('savedSlatesContainer');
+            if (bookedSlates.length === 0) {
+                box.innerHTML = `<div class="p-6 rounded-2xl bg-voidBlack border border-hairline text-center font-mono text-xs text-mutedSteel">NO PITCH SLATES LOCKED YET.</div>`;
+                return;
+            }
+            box.innerHTML = bookedSlates.map(s => `
+                <div class="p-4 rounded-xl bg-voidBlack border border-verifiedEmerald/40 font-mono text-xs space-y-1.5">
+                    <div class="flex justify-between">
+                        <span class="text-verifiedEmerald font-bold">${s.passId}</span>
+                        <span class="text-emerald-400">● CONFIRMED</span>
+                    </div>
+                    <div class="text-sm font-bold text-white">${s.title}</div>
+                    <div class="text-mutedSteel">Producer: <span class="text-white">${s.producer}</span></div>
+                    <div class="text-cinemaAmber pt-1 border-t border-hairline">${s.slot}</div>
+                </div>
+            `).join('');
+        }
+
+        function openPostPitchModal() {
+            const m = document.getElementById('postPitchModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closePostPitchModal() {
+            const m = document.getElementById('postPitchModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function publishNewPitch(e) {
+            e.preventDefault();
+            const name = document.getElementById('newDirName').value.trim();
+            const title = document.getElementById('newTitle').value.trim().toUpperCase();
+            const genre = document.getElementById('newGenre').value;
+            const proof = document.getElementById('newProof').value.trim();
+            const logline = document.getElementById('newLogline').value.trim();
+            const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+
+            filmmakersData.unshift({ name, role: "Emerging Filmmaker", title, genre, logline, proof, initials });
+            renderFilmmakers();
+            e.target.reset();
+            closePostPitchModal();
+            document.getElementById('youngFilmmakersGrid').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openTriviaModal(movieId) {
+            activeTriviaMovieId = movieId;
+            const m = moviesList.find(item => item.id === movieId);
+
+            document.getElementById('triviaFilmHeading').textContent = m.title;
+            document.getElementById('triviaPromptText').textContent = m.question;
+            document.getElementById('triviaErrorNotice').classList.add('hidden');
+            document.getElementById('triviaQuestionPane').classList.remove('hidden');
+            document.getElementById('craftSlidersPane').classList.add('hidden');
+
+            document.getElementById('triviaAnswersList').innerHTML = m.options.map((opt, idx) => `
+                <button type="button" onclick="verifyTriviaOption(${idx})" class="w-full text-left p-3.5 rounded-xl bg-voidBlack hover:bg-charcoalElevated border border-hairline hover:border-cinemaAmber text-xs sm:text-sm text-white transition-all flex items-center justify-between">
+                    <span>${opt}</span>
+                    <span class="font-mono text-xs text-cinemaAmber">SELECT →</span>
+                </button>
+            `).join('');
+
+            const modal = document.getElementById('triviaRatingModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTriviaModal() {
+            const modal = document.getElementById('triviaRatingModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function verifyTriviaOption(idx) {
+            const m = moviesList.find(item => item.id === activeTriviaMovieId);
+            if (idx === m.correctIdx) {
+                document.getElementById('triviaErrorNotice').classList.add('hidden');
+                document.getElementById('triviaQuestionPane').classList.add('hidden');
+                document.getElementById('craftSlidersPane').classList.remove('hidden');
+            } else {
+                document.getElementById('triviaErrorNotice').classList.remove('hidden');
+            }
+        }
+
+        function submitGenuineScore(e) {
+            e.preventDefault();
+            const m = moviesList.find(item => item.id === activeTriviaMovieId);
+            const s = parseFloat(document.getElementById('rngStory').value);
+            const d = parseFloat(document.getElementById('rngDirection').value);
+            const c = parseFloat(document.getElementById('rngCinema').value);
+
+            const n = m.verifiedCount;
+            m.story = ((m.story * n) + s) / (n + 1);
+            m.direction = ((m.direction * n) + d) / (n + 1);
+            m.cinema = ((m.cinema * n) + c) / (n + 1);
+            m.verifiedCount += 1;
+
+            renderMoviesUpdates();
+            closeTriviaModal();
+        }
+
+        // Initialize All Modules on Window Load
+        const filmmakerQuotes = [
+            {
+                quote: "“Don’t let your greatest story die inside a notebook. Step up to the producer’s table, speak your vision out loud, and watch cinema happen.”",
+                author: "— DIRECTOR'S MANIFESTO // TAKE ONE"
+            },
+            {
+                quote: "“If it can be written, or thought, it can be filmed. Your voice is the only permission you need to begin.”",
+                author: "— INSPIRED BY STANLEY KUBRICK"
+            },
+            {
+                quote: "“Pick up a camera. Write the scene. Tell the story you wish existed—because nobody else sees the world through your lens.”",
+                author: "— YOUNG FILMMAKER'S CREED"
+            },
+            {
+                quote: "“Every iconic filmmaker once stood outside a studio door with nothing but a heartbeat and a 15-minute narration.”",
+                author: "— KATHAI NX-1 // SCREENING ROOM"
+            }
+        ];
+        let currentQuoteIdx = 0;
+
+        function cycleHeroQuote() {
+            const textEl = document.getElementById('heroQuoteText');
+            const authEl = document.getElementById('heroQuoteAuthor');
+            if (!textEl || !authEl) return;
+
+            textEl.style.opacity = '0';
+            setTimeout(() => {
+                currentQuoteIdx = (currentQuoteIdx + 1) % filmmakerQuotes.length;
+                textEl.textContent = filmmakerQuotes[currentQuoteIdx].quote;
+                authEl.textContent = filmmakerQuotes[currentQuoteIdx].author;
+                textEl.style.opacity = '1';
+            }, 220);
+        }
+
+        // Auto-rotate inspiring quotes gently every 7 seconds
+        setInterval(cycleHeroQuote, 7000);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            resizeRigCanvas();
+            resizeWaveformCanvas();
+            updateScrollTarget();
+            animateScrollytellingLoop();
+            renderSubsystemArchitecture(0);
+            updatePitchSimulator();
+            renderProducers('All');
+            renderFilmmakers();
+            renderMoviesUpdates('ALL');
+        });
+    </script>
+</body>
+
+</html>
